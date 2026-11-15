@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
+import carbonScopeLogo from './assets/carbonscope-logo.png'
 
 type IconName =
   | 'leaf' | 'overview' | 'pages' | 'spark' | 'history' | 'arrow' | 'globe'
@@ -31,6 +32,12 @@ function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
     filter: <path d="M4 5h16l-6 7v5l-4 2v-7L4 5Z"/>,
   }
   return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>
+}
+
+function BrandArtwork({ compact = false }: { compact?: boolean }) {
+  return <span className={`brand-artwork ${compact ? 'brand-artwork-compact' : ''}`} aria-label="CarbonScope">
+    <img src={carbonScopeLogo} alt="" aria-hidden="true"/>
+  </span>
 }
 
 type PageData = {
@@ -153,15 +160,15 @@ export default function App() {
 
   return <div className="app-shell">
     <aside className={`sidebar ${mobileNav ? 'sidebar-open' : ''}`}>
-      <div className="brand"><span className="brand-mark"><Icon name="leaf" size={19}/></span><span>CarbonScope</span></div>
+      <BrandArtwork compact/>
       <button className="mobile-close" onClick={() => setMobileNav(false)} aria-label="Fermer la navigation"><Icon name="close"/></button>
       <nav aria-label="Navigation principale">
         <p className="nav-caption">Analyse</p>
         {navItems.slice(0, 3).map((item) => <button key={item.id} className={activeTab === item.id ? 'nav-item active' : 'nav-item'} aria-current={activeTab === item.id ? 'page' : undefined} onClick={() => { setActiveTab(item.id as ActiveTab); setMobileNav(false); window.scrollTo({ top: 0, behavior: 'smooth' }) }}>
-          <Icon name={item.icon}/><span>{item.label}</span>{item.id === 'recommendations' && <span className="nav-count">8</span>}
+          <Icon name={item.icon}/><span className="nav-item-label">{item.label}</span>{item.id === 'recommendations' && <span className="nav-count">8</span>}
         </button>)}
         <p className="nav-caption nav-caption-second">Espace</p>
-        <button className={activeTab === 'history' ? 'nav-item active' : 'nav-item'} aria-current={activeTab === 'history' ? 'page' : undefined} onClick={() => { setActiveTab('history'); setMobileNav(false); window.scrollTo({ top: 0, behavior: 'smooth' }) }}><Icon name="history"/><span>Historique des analyses</span></button>
+        <button className={activeTab === 'history' ? 'nav-item active' : 'nav-item'} aria-current={activeTab === 'history' ? 'page' : undefined} onClick={() => { setActiveTab('history'); setMobileNav(false); window.scrollTo({ top: 0, behavior: 'smooth' }) }}><Icon name="history"/><span className="nav-item-label">Historique des analyses</span></button>
       </nav>
       <div className="sidebar-note">
         <span className="status-dot"/> Méthode mise à jour
@@ -171,7 +178,8 @@ export default function App() {
     </aside>
 
     <main className="main">
-      <header className="mobile-header"><button onClick={() => setMobileNav(true)} aria-label="Ouvrir la navigation"><Icon name="menu"/></button><div className="brand"><span className="brand-mark"><Icon name="leaf" size={17}/></span>CarbonScope</div><span className="demo-chip">Démo</span></header>
+      <header className="desktop-header"><BrandArtwork/><span>Audit environnemental du web</span></header>
+      <header className="mobile-header"><button onClick={() => setMobileNav(true)} aria-label="Ouvrir la navigation"><Icon name="menu"/></button><BrandArtwork/><span className="demo-chip">Démo</span></header>
 
       <section className="intro">
         <div className="intro-copy"><p className="eyebrow">Audit environnemental du web</p><h1>Un site plus léger,<br/><em>une empreinte réduite.</em></h1><p>Analysez les pages de votre site et identifiez les éléments à optimiser pour réduire leur impact.</p></div>
