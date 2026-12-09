@@ -11,6 +11,8 @@ logs/
 *.log
 .claude-replay.*
 .tmp-*
+# Live view counters written by server/live.ts
+.carbonscope/
 /.figma/design-context/
 
 # Platform-managed agentplat state, not project source. In the
