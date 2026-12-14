@@ -1,4 +1,6 @@
 {
+  "title": "CarbonScope – empreinte carbone des sites web",
+  "language": "fr",
   "description": "Calculate your website's carbon footprint effortlessly by entering a URL, while enjoying an eco-friendly user experience designed for sustainability advocates.",
   "robots": {
     "index": false
