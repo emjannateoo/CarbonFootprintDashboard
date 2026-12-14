@@ -11,19 +11,18 @@ A Vite development server is **already running** on `$PORT` (default 8443). You 
 
 ## Project Structure
 
-This is the canonical project structure. Start with task-relevant files below. Only follow imports or inspect other files when required, when a documented path is missing, or when the repository contradicts this guide.
+CarbonScope: carbon footprint of one web page. The page is measured in Chromium (Playwright) and converted to CO₂ with the Sustainable Web Design v4 model in `shared/carbon.ts`. See README.md for the full layout and the reasons behind each technical choice.
 
-- `src/main.tsx` - React entrypoint; imports `src/index.css` and mounts `src/App.tsx` into the `#root` element
-- `src/App.tsx` - Primary application component and the usual starting point for UI work
-- `src/index.css` - Global CSS entrypoint and Tailwind CSS v4 import
-- `index.html` - Vite HTML shell containing the `#root` element and loading `src/main.tsx`
-- `package.json` - Project dependencies and the Vite build, development, preview, and formatting scripts
-- `vite.config.ts` - Vite configuration with React, Tailwind CSS v4, and Figma Make plugins plus the `@` alias for `src`
-- `.mise.toml` - Toolchain versions for Node.js and pnpm
+- `shared/` - carbon formula, types and number formatting used by both server and UI
+- `server/` - analysis API mounted in Vite (`api.ts`), analysis steps (`analyze.ts`), Chromium measurement (`measure.ts`), recommendations, SQLite store (`store.ts`, built-in `node:sqlite`), tests
+- `src/App.tsx` - application shell (sidebar, form, tabs); `src/tabs/` one file per tab; `src/api.ts` API client; `src/ui.tsx` shared components
+- `src/index.css` - global CSS and Tailwind CSS v4 import
+- `vite.config.ts` - Vite configuration with React, Tailwind CSS v4, the CarbonScope API and Figma Make plugins
+- Commands: `pnpm check` (types), `pnpm test` (Chromium tests), `pnpm build`, `pnpm browser:install`
 
 ## Dependencies
 
-- Runtime: React 19 and React DOM 19
+- Runtime: React 19, React DOM 19, Playwright (Chromium)
 - Styling: Tailwind CSS v4 with the `@tailwindcss/vite` plugin
 - Build tooling: Vite 8, TypeScript 5.7, and `@vitejs/plugin-react`
 - Formatting: oxfmt

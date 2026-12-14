@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import path from 'node:path'
 
 import siteConfiguration from './.figma/make/site.json'
-import { carbonScopeApi } from './server/plugin'
+import { carbonScopeApi } from './server/api'
 
 
 // Vite config — https://vitejs.dev/config/

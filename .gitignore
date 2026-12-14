@@ -11,7 +11,7 @@ logs/
 *.log
 .claude-replay.*
 .tmp-*
-# Live view counters written by server/live.ts
+# Saved analyses (SQLite, server/store.ts)
 .carbonscope/
 /.figma/design-context/
 
@@ -21,3 +21,6 @@ logs/
 # beside it.
 /.plugins/
 /.opencode-skills/
+
+# Local pnpm package store
+.pnpm-store/
